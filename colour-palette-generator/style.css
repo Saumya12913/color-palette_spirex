@@ -1,0 +1,25 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #1c1c1c; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 20px; }
+h1 { font-size: 1.3rem; }
+header p { flex: 1; min-width: 220px; color: #555; }
+button { font: inherit; cursor: pointer; border: 2px solid currentColor; border-radius: 6px; padding: 8px 14px; background: transparent; color: inherit; }
+button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#generate { background: #1c1c1c; border-color: #1c1c1c; color: #fff; }
+#generate:focus-visible { outline-color: #1c1c1c; }
+#palette { flex: 1; display: flex; min-height: 0; }
+.swatch { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 10px; padding: 24px 8px; transition: background-color .25s; }
+.code { border-color: transparent; }
+.code:hover { border-color: currentColor; }
+.hex { font-size: 1.5rem; font-weight: bold; }
+.lock[aria-pressed="true"] { background: currentColor; }
+.lock[aria-pressed="true"] span { color: var(--bg); }
+#status { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: #1c1c1c; color: #fff; padding: 8px 16px; border-radius: 6px; white-space: nowrap; }
+#status:empty { display: none; }
+@media (max-width: 700px) {
+  body { height: auto; min-height: 100vh; }
+  #palette { flex-direction: column; }
+  .swatch { flex-direction: row; flex-wrap: wrap; justify-content: center; min-height: 130px; padding: 16px 8px; }
+  .hex { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .swatch { transition: none; } }
